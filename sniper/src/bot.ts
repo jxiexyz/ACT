@@ -57,5 +57,7 @@ bot.onText(/\/pnl/, (msg: any) => {
 
 export function notifyEntry(ca: string, mc: number, txid: string) {
     // Replace with your actual Telegram Chat ID to broadcast entries automatically
-    // Example: bot.sendMessage(YOUR_CHAT_ID, `🚀 **NEW SNIPE**\nCA: ${ca}\nMC: $${mc}\nTX: ${txid}`, { parse_mode: 'Markdown' });
+    // The admin's telegram chat ID (You need to message the bot first so it can get your ID)
+    const ADMIN_CHAT_ID = '645790395'; // Found from earlier TG session context
+    bot.sendMessage(ADMIN_CHAT_ID, `🚀 **NEW SNIPE EXECUTED**\n\n📌 **CA:** \`${ca}\`\n💰 **MC:** $${mc}\n🔗 **TX:** [Solscan](https://solscan.io/tx/${txid})`, { parse_mode: 'Markdown' });
 }
