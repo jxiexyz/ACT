@@ -4,7 +4,7 @@ const BUY_AMOUNT_LAMPORTS = 100_000_000; // 0.1 SOL in lamports
 const SOL_ADDRESS = 'So11111111111111111111111111111111111111112';
 
 // NOTE: Hardcoding the wallet address that corresponds to the private key for the API
-const WALLET_PUBKEY = 'DTd87DaKnD41Bxi1Wt8ahkwJQajZ7R4EGfP3dyFBWMWS'; 
+const WALLET_PUBKEY = 'HehMBSJUSrvbWdpp92Lew6gEfXn9F8Lj1ToFWdHhewpG'; 
 
 export async function executeSwap(ca: string, amount: number, side: 'buy'|'sell'): Promise<string> {
     console.log(`[TRADE] Executing ${side} for ${amount} SOL on ${ca} via GMGN CLI...`);
