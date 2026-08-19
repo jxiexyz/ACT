@@ -4,7 +4,7 @@ import { checkRug } from './filter';
 
 // 9Router/iamhc configuration
 const IAMHC_API_KEY = "sk-ihtUNWvxXELAOYBd2ZnJBBItbiFaB0vyc1Io6V3vbCvNoTPd";
-const IAMHC_API_URL = "https://api.iamhc.xyz/v1/chat/completions";
+const IAMHC_API_URL = "https://api.iamhc.cn/v1/chat/completions";
 
 interface ChatMessage {
     role: "system" | "user";
@@ -35,7 +35,7 @@ Otherwise, reply strictly with: SKIP - [Reason]`;
         const res = await axios.post(
             IAMHC_API_URL,
             {
-                model: "gpt-4o-mini", // Fallback standard model naming for IAMHC gateway
+                model: "auto", // Automatically use the active default model from iamhc
                 messages: [{ role: "user", content: prompt }],
                 temperature: 0.1,
                 max_tokens: 50
@@ -48,10 +48,20 @@ Otherwise, reply strictly with: SKIP - [Reason]`;
             }
         );
 
-        const reply = res.data.choices[0].message.content.trim();
-        console.log(`[AGENT DECISION] ${reply}`);
+        const replyText = res.data.choices[0].message.content || "";
+        const reasoning = res.data.choices[0].message.reasoning_content || "";
+        
+        let finalReply = replyText.trim();
+        // If content is empty but reasoning is present (some DeepSeek-like models do this when max_tokens cuts them off or they reply in reasoning)
+        if (!finalReply && reasoning) {
+             finalReply = reasoning.trim();
+        }
 
-        return reply.startsWith("BUY");
+        // We check if the word "BUY" is clearly outputted as the final answer
+        const isBuy = finalReply.includes("BUY");
+        console.log(`[AGENT DECISION] ${finalReply.split('\n')[0]}... -> ${isBuy ? "BUY" : "SKIP"}`);
+
+        return isBuy;
     } catch (err: any) {
         console.error(`[AGENT ERR] Error contacting LLM: ${err.message}`);
         // Default to safe side if LLM fails
