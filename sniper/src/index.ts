@@ -2,7 +2,7 @@ import { listenToTools } from './ingest';
 import { extractCA, checkRug } from './filter';
 import { executeSwap } from './trade';
 
-import { notifyEntry } from './bot';
+const { notifyEntry } = require('./bot');
 
 const BUY_AMOUNT_SOL = 0.1;
 

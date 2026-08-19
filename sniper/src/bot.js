@@ -1,13 +1,13 @@
 const TelegramBot = require('node-telegram-bot-api');
-import { execSync } from 'child_process';
+const { execSync } = require('child_process');
 
 const token = '8617262446:AAEUWtIwzyCRjbsoZeSt55w9xQHGp823qFc';
-export const bot = new TelegramBot(token, { polling: true });
+const bot = new TelegramBot(token, { polling: true });
 
 // NOTE: Hardcoding the same wallet pubkey
 const WALLET_PUBKEY = 'HehMBSJUSrvbWdpp92Lew6gEfXn9F8Lj1ToFWdHhewpG'; 
 
-bot.onText(/\/balance/, (msg: any) => {
+bot.onText(/\/balance/, (msg) => {
     const chatId = msg.chat.id;
     bot.sendMessage(chatId, "⏳ Checking balance via GMGN CLI...");
     
@@ -21,12 +21,12 @@ bot.onText(/\/balance/, (msg: any) => {
         }
         
         bot.sendMessage(chatId, reply, { parse_mode: 'Markdown' });
-    } catch (err: any) {
+    } catch (err) {
         bot.sendMessage(chatId, `❌ Error: ${err.message}`);
     }
 });
 
-bot.onText(/\/pnl/, (msg: any) => {
+bot.onText(/\/pnl/, (msg) => {
     const chatId = msg.chat.id;
     bot.sendMessage(chatId, "⏳ Checking holdings & PnL...");
     
@@ -50,14 +50,16 @@ bot.onText(/\/pnl/, (msg: any) => {
         }
         
         bot.sendMessage(chatId, reply, { parse_mode: 'Markdown' });
-    } catch (err: any) {
+    } catch (err) {
         bot.sendMessage(chatId, `❌ Error: ${err.message}`);
     }
 });
 
-export function notifyEntry(ca: string, mc: number, txid: string) {
+function notifyEntry(ca, mc, txid) {
     // Replace with your actual Telegram Chat ID to broadcast entries automatically
     // The admin's telegram chat ID (You need to message the bot first so it can get your ID)
     const ADMIN_CHAT_ID = '645790395'; // Found from earlier TG session context
     bot.sendMessage(ADMIN_CHAT_ID, `🚀 **NEW SNIPE EXECUTED**\n\n📌 **CA:** \`${ca}\`\n💰 **MC:** $${mc}\n🔗 **TX:** [Solscan](https://solscan.io/tx/${txid})`, { parse_mode: 'Markdown' });
 }
+
+module.exports = { notifyEntry, bot };
